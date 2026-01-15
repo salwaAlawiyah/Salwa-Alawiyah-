@@ -1,0 +1,41 @@
+import java.util.Scanner;
+
+public class BinarySearchNilai {
+    public static void main(String[] args) {
+        int[] nilai = {60, 65, 70, 75, 80, 85, 90, 95};
+
+        Scanner input = new Scanner(System.in);
+        System.out.print("Masukkan nilai yang ingin dicari: ");
+        int target = input.nextInt();
+
+        int low = 0;
+        int high = nilai.length - 1;
+        int langkah = 0;
+        int indexDitemukan = -1;
+
+    
+        while (low <= high) {
+            langkah++;
+            int mid = (low + high) / 2;
+
+            if (nilai[mid] == target) {
+                indexDitemukan = mid;
+                break;
+            } else if (nilai[mid] < target) {
+                low = mid + 1;
+            } else {
+                high = mid - 1;
+            }
+        }
+
+        if (indexDitemukan != -1) {
+            System.out.println("Status : Nilai ditemukan");
+            System.out.println("Indeks  : " + indexDitemukan);
+        } else {
+            System.out.println("Status : Nilai tidak ditemukan");
+        }
+
+        System.out.println("Jumlah langkah pencarian : " + langkah);
+        input.close();
+    }
+}
